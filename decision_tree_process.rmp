@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?><process version="11.0.001">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operator activated="true" class="process" compatibility="11.0.001" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init"/>
+    <parameter key="random_seed" value="2001"/>
+    <parameter key="send_mail" value="never"/>
+    <parameter key="notification_email" value=""/>
+    <parameter key="process_duration_for_mail" value="30"/>
+    <parameter key="encoding" value="SYSTEM"/>
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="11.0.001" expanded="true" height="68" name="Read CSV" width="90" x="45" y="136">
+        <parameter key="csv_file" value="german_credit_data.csv"/>
+        <parameter key="column_separators" value=","/>
+        <parameter key="trim_lines" value="false"/>
+        <parameter key="multiline_text" value="false"/>
+        <parameter key="use_quotes" value="true"/>
+        <parameter key="quotes_character" value="&quot;"/>
+        <parameter key="escape_character" value="\"/>
+        <parameter key="skip_comments" value="true"/>
+        <parameter key="comment_characters" value="#"/>
+        <parameter key="starting_row" value="1"/>
+        <parameter key="parse_numbers" value="true"/>
+        <parameter key="decimal_character" value="."/>
+        <parameter key="grouped_digits" value="false"/>
+        <parameter key="grouping_character" value=","/>
+        <parameter key="infinity_representation" value=""/>
+        <parameter key="date_format" value=""/>
+        <parameter key="use_header_row" value="true"/>
+        <parameter key="header_row" value="1"/>
+        <parameter key="first_row_as_names" value="true"/>
+        <list key="annotations"/>
+        <parameter key="time_zone" value="America/Guayaquil"/>
+        <parameter key="locale" value="English (United States)"/>
+        <parameter key="encoding" value="windows-1252"/>
+        <parameter key="read_all_values_as_polynominal" value="false"/>
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="status_account.true.polynominal.attribute"/>
+          <parameter key="1" value="month_duration.true.integer.attribute"/>
+          <parameter key="2" value="credit_history.true.polynominal.attribute"/>
+          <parameter key="3" value="purpose.true.polynominal.attribute"/>
+          <parameter key="4" value="credit_amount.true.integer.attribute"/>
+          <parameter key="5" value="status_savings.true.polynominal.attribute"/>
+          <parameter key="6" value="years_employment.true.polynominal.attribute"/>
+          <parameter key="7" value="payment_to_income_ratio.true.integer.attribute"/>
+          <parameter key="8" value="status_and_sex.true.polynominal.attribute"/>
+          <parameter key="9" value="secondary_obligor.true.polynominal.attribute"/>
+          <parameter key="10" value="residence_since.true.integer.attribute"/>
+          <parameter key="11" value="collateral.true.polynominal.attribute"/>
+          <parameter key="12" value="age.true.integer.attribute"/>
+          <parameter key="13" value="other_installment_plans.true.polynominal.attribute"/>
+          <parameter key="14" value="housing.true.polynominal.attribute"/>
+          <parameter key="15" value="n_credits.true.integer.attribute"/>
+          <parameter key="16" value="job.true.polynominal.attribute"/>
+          <parameter key="17" value="n_guarantors.true.integer.attribute"/>
+          <parameter key="18" value="telephone.true.polynominal.attribute"/>
+          <parameter key="19" value="is_foreign_worker.true.polynominal.attribute"/>
+          <parameter key="20" value="target.true.polynominal.attribute"/>
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="false"/>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="11.0.001" expanded="true" height="82" name="Set Role" width="90" x="179" y="136">
+        <list key="set_roles">
+          <parameter key="target" value="label"/>
+        </list>
+      </operator>
+      <operator activated="true" class="blending:split_data" compatibility="11.0.001" expanded="true" height="103" name="Split Data" width="90" x="313" y="136">
+        <enumeration key="partitions">
+          <parameter key="ratio" value="0.7"/>
+          <parameter key="ratio" value="0.3"/>
+        </enumeration>
+        <parameter key="sampling_type" value="stratified sampling"/>
+        <parameter key="use_local_random_seed" value="true"/>
+        <parameter key="local_random_seed" value="42"/>
+      </operator>
+      <operator activated="true" class="decision_tree" compatibility="11.0.001" expanded="true" height="82" name="Decision Tree" width="90" x="447" y="34">
+        <parameter key="criterion" value="gain_ratio"/>
+        <parameter key="minimal_size_for_split" value="4"/>
+        <parameter key="minimal_leaf_size" value="30"/>
+        <parameter key="minimal_gain" value="0.01"/>
+        <parameter key="maximal_depth" value="5"/>
+        <parameter key="confidence" value="0.1"/>
+        <parameter key="number_of_prepruning_alternatives" value="3"/>
+        <parameter key="no_pre_pruning" value="false"/>
+        <parameter key="no_pruning" value="false"/>
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="11.0.001" expanded="true" height="82" name="Apply Model" width="90" x="514" y="187">
+        <list key="application_parameters"/>
+      </operator>
+      <operator activated="true" class="performance" compatibility="11.0.001" expanded="true" height="82" name="Performance" width="90" x="648" y="85">
+        <parameter key="use_example_weights" value="true"/>
+      </operator>
+      <connect from_op="Read CSV" from_port="output" to_op="Set Role" to_port="example set input"/>
+      <connect from_op="Set Role" from_port="example set output" to_op="Split Data" to_port="example set"/>
+      <connect from_op="Split Data" from_port="partition 1" to_op="Decision Tree" to_port="training set"/>
+      <connect from_op="Split Data" from_port="partition 2" to_op="Apply Model" to_port="unlabelled data"/>
+      <connect from_op="Decision Tree" from_port="model" to_op="Apply Model" to_port="model"/>
+      <connect from_op="Apply Model" from_port="labelled data" to_op="Performance" to_port="labelled data"/>
+      <connect from_op="Apply Model" from_port="model" to_port="result 1"/>
+      <connect from_op="Performance" from_port="performance" to_port="result 2"/>
+      <connect from_op="Performance" from_port="example set" to_port="result 3"/>
+      <portSpacing port="source_input 1" spacing="0"/>
+      <portSpacing port="sink_result 1" spacing="0"/>
+      <portSpacing port="sink_result 2" spacing="0"/>
+      <portSpacing port="sink_result 3" spacing="0"/>
+      <portSpacing port="sink_result 4" spacing="0"/>
+    </process>
+  </operator>
+</process>

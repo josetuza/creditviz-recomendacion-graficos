@@ -1,0 +1,6 @@
+rdflib
+chromadb
+sentence-transformers
+ollama
+jupyter
+ipywidgets

@@ -1,0 +1,975 @@
+@prefix : <http://www.semanticweb.org/pablo/ontologies/creditviz#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/pablo/ontologies/creditviz#> .
+
+<http://www.semanticweb.org/pablo/ontologies/creditviz> rdf:type owl:Ontology ;
+                                                         rdfs:comment "Ontología del dominio de visualización de datos: tipos de gráfico, datos y objetivos. Aplicada al German Credit Dataset para clasificación de riesgo crediticio."@es ;
+                                                         rdfs:label "Ontología de Visualización de Datos - Crédito Alemán"@es .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#apoyaObjetivo
+:apoyaObjetivo rdf:type owl:ObjectProperty ;
+               rdfs:domain :TipoGrafico ;
+               rdfs:range :ObjetivoVisualizacion ;
+               rdfs:label "apoya objetivo de visualización"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#aptoPara
+:aptoPara rdf:type owl:ObjectProperty ;
+          rdfs:domain :TipoGrafico ;
+          rdfs:range :TipoDato ;
+          rdfs:label "apto para tipo de dato"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#graficosRecomendados
+:graficosRecomendados rdf:type owl:ObjectProperty ;
+                      rdfs:domain :AtributosDato ;
+                      rdfs:range :TipoGrafico ;
+                      rdfs:label "gráficos recomendados"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tieneAtributo
+:tieneAtributo rdf:type owl:ObjectProperty ;
+               rdfs:domain :SolicitudCredito ;
+               rdfs:range :AtributoCredito ;
+               rdfs:label "tiene atributo"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tieneObjetivoVisualizacion
+:tieneObjetivoVisualizacion rdf:type owl:ObjectProperty ;
+                            rdfs:domain :AtributosDato ;
+                            rdfs:range :ObjetivoVisualizacion ;
+                            rdfs:label "tiene objetivo de visualización"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tienePerfilRiesgo
+:tienePerfilRiesgo rdf:type owl:ObjectProperty ;
+                   rdfs:domain :SolicitudCredito ;
+                   rdfs:range :PerfilRiesgo ;
+                   rdfs:label "tiene perfil de riesgo"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tieneTipoDato
+:tieneTipoDato rdf:type owl:ObjectProperty ;
+               rdfs:domain :AtributosDato ;
+               rdfs:range :TipoDato ;
+               rdfs:label "tiene tipo de dato"@es .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tieneDuracion
+:tieneDuracion rdf:type owl:DatatypeProperty ;
+               rdfs:domain :SolicitudCredito ;
+               rdfs:range xsd:integer ;
+               rdfs:label "duración del préstamo (meses)"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tieneEdad
+:tieneEdad rdf:type owl:DatatypeProperty ;
+           rdfs:domain :SolicitudCredito ;
+           rdfs:range xsd:integer ;
+           rdfs:label "edad del solicitante"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tieneEmpleoAños
+:tieneEmpleoAños rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :SolicitudCredito ;
+                 rdfs:range xsd:string ;
+                 rdfs:label "duración del empleo"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tieneEstadoAhorro
+:tieneEstadoAhorro rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :SolicitudCredito ;
+                   rdfs:range xsd:string ;
+                   rdfs:label "estado de cuenta de ahorro"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tieneEstadoCuenta
+:tieneEstadoCuenta rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :SolicitudCredito ;
+                   rdfs:range xsd:string ;
+                   rdfs:label "estado de cuenta corriente"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tieneHistorialCredito
+:tieneHistorialCredito rdf:type owl:DatatypeProperty ;
+                       rdfs:domain :SolicitudCredito ;
+                       rdfs:range xsd:string ;
+                       rdfs:label "historial de crédito"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tieneMonto
+:tieneMonto rdf:type owl:DatatypeProperty ;
+            rdfs:domain :SolicitudCredito ;
+            rdfs:range xsd:float ;
+            rdfs:label "monto del crédito (DM)"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tienePropositoPrestamo
+:tienePropositoPrestamo rdf:type owl:DatatypeProperty ;
+                        rdfs:domain :SolicitudCredito ;
+                        rdfs:range xsd:string ;
+                        rdfs:label "propósito del préstamo"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tieneVivienda
+:tieneVivienda rdf:type owl:DatatypeProperty ;
+               rdfs:domain :SolicitudCredito ;
+               rdfs:range xsd:string ;
+               rdfs:label "tipo de vivienda"@es .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#AtributoCredito
+:AtributoCredito rdf:type owl:Class ;
+                 rdfs:subClassOf :AtributosDato ;
+                 rdfs:comment "Variable del dataset German Credit que describe una solicitud de crédito."@es ;
+                 rdfs:label "Atributo de Crédito"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#AtributoCreditoNominal
+:AtributoCreditoNominal rdf:type owl:Class ;
+                        owl:equivalentClass [ owl:intersectionOf ( :AtributoCredito
+                                                                   [ rdf:type owl:Restriction ;
+                                                                     owl:onProperty :tieneTipoDato ;
+                                                                     owl:someValuesFrom :DatoNominal
+                                                                   ]
+                                                                 ) ;
+                                              rdf:type owl:Class
+                                            ] ;
+                        rdfs:label "Atributo Nominal de Crédito"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#AtributoCreditoNumerico
+:AtributoCreditoNumerico rdf:type owl:Class ;
+                         owl:equivalentClass [ owl:intersectionOf ( :AtributoCredito
+                                                                    [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty :tieneTipoDato ;
+                                                                      owl:someValuesFrom :DatoNumerico
+                                                                    ]
+                                                                  ) ;
+                                               rdf:type owl:Class
+                                             ] ;
+                         rdfs:label "Atributo Numérico de Crédito"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#AtributosDato
+:AtributosDato rdf:type owl:Class ;
+               rdfs:label "Atributo de Dato"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#DatoBinario
+:DatoBinario rdf:type owl:Class ;
+             rdfs:subClassOf :DatoNominal ;
+             rdfs:comment "Solo dos categorías posibles (ej. riesgo: bueno/malo)."@es ;
+             rdfs:label "Dato Binario"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#DatoContinuo
+:DatoContinuo rdf:type owl:Class ;
+              rdfs:subClassOf :DatoNumerico ;
+              rdfs:comment "Valores en rango continuo (ej. monto del crédito, edad)."@es ;
+              rdfs:label "Dato Continuo"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#DatoDiscreto
+:DatoDiscreto rdf:type owl:Class ;
+              rdfs:subClassOf :DatoNumerico ;
+              rdfs:comment "Valores enteros contables (ej. duración en meses, número de créditos)."@es ;
+              rdfs:label "Dato Discreto"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#DatoNominal
+:DatoNominal rdf:type owl:Class ;
+             rdfs:subClassOf :TipoDato ;
+             rdfs:comment "Categorías sin orden inherente (ej. propósito del préstamo, tipo de vivienda)."@es ;
+             rdfs:label "Dato Nominal"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#DatoNumerico
+:DatoNumerico rdf:type owl:Class ;
+              rdfs:subClassOf :TipoDato ;
+              rdfs:label "Dato Numérico"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#DatoOrdinal
+:DatoOrdinal rdf:type owl:Class ;
+             rdfs:subClassOf :TipoDato ;
+             rdfs:comment "Categorías con orden significativo (ej. nivel de ahorro, duración de empleo)."@es ;
+             rdfs:label "Dato Ordinal"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#DiagramaCajas
+:DiagramaCajas rdf:type owl:Class ;
+               rdfs:subClassOf :TipoGrafico ;
+               rdfs:label "Diagrama de Cajas (Box Plot)"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#DiagramaDispersion
+:DiagramaDispersion rdf:type owl:Class ;
+                    rdfs:subClassOf :TipoGrafico ;
+                    rdfs:label "Diagrama de Dispersión"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#GraficoBarras
+:GraficoBarras rdf:type owl:Class ;
+               rdfs:subClassOf :TipoGrafico ;
+               rdfs:label "Gráfico de Barras"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#GraficoLineal
+:GraficoLineal rdf:type owl:Class ;
+               rdfs:subClassOf :TipoGrafico ;
+               rdfs:label "Gráfico Lineal"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#GraficoParaComparacionNominal
+:GraficoParaComparacionNominal rdf:type owl:Class ;
+                               owl:equivalentClass [ owl:intersectionOf ( :TipoGrafico
+                                                                          [ rdf:type owl:Restriction ;
+                                                                            owl:onProperty :apoyaObjetivo ;
+                                                                            owl:someValuesFrom :ObjetivoComparacion
+                                                                          ]
+                                                                          [ rdf:type owl:Restriction ;
+                                                                            owl:onProperty :aptoPara ;
+                                                                            owl:someValuesFrom :DatoNominal
+                                                                          ]
+                                                                        ) ;
+                                                     rdf:type owl:Class
+                                                   ] ;
+                               rdfs:comment "Clase inferida: gráficos aptos para datos nominales con objetivo comparación."@es ;
+                               rdfs:label "Gráfico para Comparación Nominal"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#GraficoParaComposicion
+:GraficoParaComposicion rdf:type owl:Class ;
+                        owl:equivalentClass [ owl:intersectionOf ( :TipoGrafico
+                                                                   [ rdf:type owl:Restriction ;
+                                                                     owl:onProperty :apoyaObjetivo ;
+                                                                     owl:someValuesFrom :ObjetivoComposicion
+                                                                   ]
+                                                                 ) ;
+                                              rdf:type owl:Class
+                                            ] ;
+                        rdfs:comment "Clase inferida: gráficos que apoyan el objetivo de análisis de composición."@es ;
+                        rdfs:label "Gráfico para Composición"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#GraficoParaCorrelacion
+:GraficoParaCorrelacion rdf:type owl:Class ;
+                        owl:equivalentClass [ owl:intersectionOf ( :TipoGrafico
+                                                                   [ rdf:type owl:Restriction ;
+                                                                     owl:onProperty :apoyaObjetivo ;
+                                                                     owl:someValuesFrom :ObjetivoCorrelacion
+                                                                   ]
+                                                                 ) ;
+                                              rdf:type owl:Class
+                                            ] ;
+                        rdfs:comment "Clase inferida: gráficos que apoyan el objetivo de análisis de correlación."@es ;
+                        rdfs:label "Gráfico para Correlación"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#GraficoParaDistribucionNumerica
+:GraficoParaDistribucionNumerica rdf:type owl:Class ;
+                                 owl:equivalentClass [ owl:intersectionOf ( :TipoGrafico
+                                                                            [ rdf:type owl:Restriction ;
+                                                                              owl:onProperty :apoyaObjetivo ;
+                                                                              owl:someValuesFrom :ObjetivoDistribucion
+                                                                            ]
+                                                                            [ rdf:type owl:Restriction ;
+                                                                              owl:onProperty :aptoPara ;
+                                                                              owl:someValuesFrom :DatoNumerico
+                                                                            ]
+                                                                          ) ;
+                                                       rdf:type owl:Class
+                                                     ] ;
+                                 rdfs:comment "Clase inferida: gráficos aptos para datos numéricos con objetivo distribución."@es ;
+                                 rdfs:label "Gráfico para Distribución Numérica"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#GraficoPastel
+:GraficoPastel rdf:type owl:Class ;
+               rdfs:subClassOf :TipoGrafico ;
+               rdfs:label "Gráfico de Pastel"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#Histograma
+:Histograma rdf:type owl:Class ;
+            rdfs:subClassOf :TipoGrafico ;
+            rdfs:label "Histograma"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#MapaCalor
+:MapaCalor rdf:type owl:Class ;
+           rdfs:subClassOf :TipoGrafico ;
+           rdfs:label "Mapa de Calor"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#ObjetivoComparacion
+:ObjetivoComparacion rdf:type owl:Class ;
+                     rdfs:subClassOf :ObjetivoVisualizacion ;
+                     rdfs:label "Comparación"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#ObjetivoComposicion
+:ObjetivoComposicion rdf:type owl:Class ;
+                     rdfs:subClassOf :ObjetivoVisualizacion ;
+                     rdfs:label "Composición"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#ObjetivoCorrelacion
+:ObjetivoCorrelacion rdf:type owl:Class ;
+                     rdfs:subClassOf :ObjetivoVisualizacion ;
+                     rdfs:label "Correlación"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#ObjetivoDistribucion
+:ObjetivoDistribucion rdf:type owl:Class ;
+                      rdfs:subClassOf :ObjetivoVisualizacion ;
+                      rdfs:label "Distribución"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#ObjetivoRanking
+:ObjetivoRanking rdf:type owl:Class ;
+                 rdfs:subClassOf :ObjetivoVisualizacion ;
+                 rdfs:label "Ranking"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#ObjetivoVisualizacion
+:ObjetivoVisualizacion rdf:type owl:Class ;
+                       rdfs:comment "Propósito analítico que se busca comunicar con la visualización."@es ;
+                       rdfs:label "Objetivo de Visualización"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#PerfilRiesgo
+:PerfilRiesgo rdf:type owl:Class ;
+              rdfs:label "Perfil de Riesgo"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#RiesgoBueno
+:RiesgoBueno rdf:type owl:Class ;
+             rdfs:subClassOf :PerfilRiesgo ;
+             owl:disjointWith :RiesgoCrediticioMalo ;
+             rdfs:label "Riesgo Crediticio Bueno"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#RiesgoCrediticioMalo
+:RiesgoCrediticioMalo rdf:type owl:Class ;
+                      rdfs:subClassOf :PerfilRiesgo ;
+                      rdfs:label "Riesgo Crediticio Malo"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#SolicitudConRetraso
+:SolicitudConRetraso rdf:type owl:Class ;
+                     owl:equivalentClass [ owl:intersectionOf ( :SolicitudCredito
+                                                                [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty :tieneHistorialCredito ;
+                                                                  owl:hasValue "delay in paying"
+                                                                ]
+                                                              ) ;
+                                           rdf:type owl:Class
+                                         ] ;
+                     rdfs:subClassOf :RiesgoCrediticioMalo ;
+                     rdfs:comment "Clase inferida: solicitudes con historial de pagos retrasados. Patrón de riesgo alto (árbol de decisión)."@es ;
+                     rdfs:label "Solicitud con Historial de Retraso"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#SolicitudCredito
+:SolicitudCredito rdf:type owl:Class ;
+                  rdfs:comment "Una solicitud individual del dataset German Credit."@es ;
+                  rdfs:label "Solicitud de Crédito"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#SolicitudMontoElevado
+:SolicitudMontoElevado rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( :SolicitudCredito
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty :tieneMonto ;
+                                                                    owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                         owl:onDatatype xsd:float ;
+                                                                                         owl:withRestrictions ( [ xsd:minExclusive "7000.0"^^xsd:float
+                                                                                                                ]
+                                                                                                              )
+                                                                                       ]
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] ;
+                       rdfs:comment "Clase inferida: solicitudes con monto superior a 7000 DM. Mayor exposición al riesgo."@es ;
+                       rdfs:label "Solicitud de Monto Elevado"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#SolicitudSinCuentaCorriente
+:SolicitudSinCuentaCorriente rdf:type owl:Class ;
+                             owl:equivalentClass [ owl:intersectionOf ( :SolicitudCredito
+                                                                        [ rdf:type owl:Restriction ;
+                                                                          owl:onProperty :tieneEstadoCuenta ;
+                                                                          owl:hasValue "no checking account"
+                                                                        ]
+                                                                      ) ;
+                                                   rdf:type owl:Class
+                                                 ] ;
+                             rdfs:subClassOf :RiesgoBueno ;
+                             rdfs:comment "Clase inferida: solicitudes donde el solicitante no tiene cuenta corriente. Patrón asociado a buen riesgo crediticio (árbol de decisión)."@es ;
+                             rdfs:label "Solicitud Sin Cuenta Corriente"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#TipoDato
+:TipoDato rdf:type owl:Class ;
+          rdfs:comment "Escala de medición del atributo: nominal, ordinal, numérico."@es ;
+          rdfs:label "Tipo de Dato"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#TipoGrafico
+:TipoGrafico rdf:type owl:Class ;
+             rdfs:comment "Clase abstracta que representa un tipo de gráfico de visualización de datos."@es ;
+             rdfs:label "Tipo de Gráfico"@es .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app001
+:app001 rdf:type owl:NamedIndividual ,
+                 :RiesgoBueno ,
+                 :SolicitudCredito ;
+        :tieneDuracion 6 ;
+        :tieneEdad 67 ;
+        :tieneEmpleoAños ">= 7 years" ;
+        :tieneEstadoAhorro "unknown/no savings" ;
+        :tieneEstadoCuenta "< 0 DM" ;
+        :tieneHistorialCredito "critical account" ;
+        :tieneMonto "1169.0"^^xsd:float ;
+        :tienePropositoPrestamo "radio/television" ;
+        :tieneVivienda "own" ;
+        rdfs:label "Solicitud 001"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app002
+:app002 rdf:type owl:NamedIndividual ,
+                 :RiesgoCrediticioMalo ,
+                 :SolicitudCredito ;
+        :tieneDuracion 48 ;
+        :tieneEdad 22 ;
+        :tieneEmpleoAños "1 to < 4 years" ;
+        :tieneEstadoAhorro "< 100 DM" ;
+        :tieneEstadoCuenta "0 to < 200 DM" ;
+        :tieneHistorialCredito "existing credits paid" ;
+        :tieneMonto "5951.0"^^xsd:float ;
+        :tienePropositoPrestamo "radio/television" ;
+        :tieneVivienda "own" ;
+        rdfs:label "Solicitud 002"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app003
+:app003 rdf:type owl:NamedIndividual ,
+                 :SolicitudCredito ;
+        :tieneDuracion 12 ;
+        :tieneEdad 49 ;
+        :tieneEmpleoAños "4 to < 7 years" ;
+        :tieneEstadoAhorro "< 100 DM" ;
+        :tieneEstadoCuenta "no checking account" ;
+        :tieneHistorialCredito "critical account" ;
+        :tieneMonto "2096.0"^^xsd:float ;
+        :tienePropositoPrestamo "education" ;
+        :tieneVivienda "own" ;
+        rdfs:label "Solicitud 003"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app004
+:app004 rdf:type owl:NamedIndividual ,
+                 :RiesgoBueno ,
+                 :SolicitudCredito ;
+        :tieneDuracion 42 ;
+        :tieneEdad 45 ;
+        :tieneEmpleoAños "4 to < 7 years" ;
+        :tieneEstadoAhorro "< 100 DM" ;
+        :tieneEstadoCuenta "< 0 DM" ;
+        :tieneHistorialCredito "existing credits paid" ;
+        :tieneMonto "7882.0"^^xsd:float ;
+        :tienePropositoPrestamo "furniture/equipment" ;
+        :tieneVivienda "for free" ;
+        rdfs:label "Solicitud 004"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app005
+:app005 rdf:type owl:NamedIndividual ,
+                 :SolicitudCredito ;
+        :tieneDuracion 24 ;
+        :tieneEdad 53 ;
+        :tieneEmpleoAños "1 to < 4 years" ;
+        :tieneEstadoAhorro "< 100 DM" ;
+        :tieneEstadoCuenta "< 0 DM" ;
+        :tieneHistorialCredito "delay in paying" ;
+        :tieneMonto "4870.0"^^xsd:float ;
+        :tienePropositoPrestamo "car (new)" ;
+        :tieneVivienda "for free" ;
+        rdfs:label "Solicitud 005"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app006
+:app006 rdf:type owl:NamedIndividual ,
+                 :SolicitudCredito ;
+        :tieneDuracion 36 ;
+        :tieneEdad 35 ;
+        :tieneEmpleoAños "1 to < 4 years" ;
+        :tieneEstadoAhorro "unknown/no savings" ;
+        :tieneEstadoCuenta "no checking account" ;
+        :tieneHistorialCredito "existing credits paid" ;
+        :tieneMonto "9055.0"^^xsd:float ;
+        :tienePropositoPrestamo "education" ;
+        :tieneVivienda "for free" ;
+        rdfs:label "Solicitud 006"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app007
+:app007 rdf:type owl:NamedIndividual ,
+                 :SolicitudCredito ;
+        :tieneDuracion 24 ;
+        :tieneEdad 53 ;
+        :tieneEmpleoAños ">= 7 years" ;
+        :tieneEstadoAhorro "500 to < 1000 DM" ;
+        :tieneEstadoCuenta "no checking account" ;
+        :tieneHistorialCredito "existing credits paid" ;
+        :tieneMonto "2835.0"^^xsd:float ;
+        :tienePropositoPrestamo "furniture/equipment" ;
+        :tieneVivienda "own" ;
+        rdfs:label "Solicitud 007"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app008
+:app008 rdf:type owl:NamedIndividual ,
+                 :RiesgoBueno ,
+                 :SolicitudCredito ;
+        :tieneDuracion 36 ;
+        :tieneEdad 35 ;
+        :tieneEmpleoAños "1 to < 4 years" ;
+        :tieneEstadoAhorro "< 100 DM" ;
+        :tieneEstadoCuenta "0 to < 200 DM" ;
+        :tieneHistorialCredito "existing credits paid" ;
+        :tieneMonto "6948.0"^^xsd:float ;
+        :tienePropositoPrestamo "car (used)" ;
+        :tieneVivienda "rent" ;
+        rdfs:label "Solicitud 008"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app009
+:app009 rdf:type owl:NamedIndividual ,
+                 :SolicitudCredito ;
+        :tieneDuracion 12 ;
+        :tieneEdad 61 ;
+        :tieneEmpleoAños "4 to < 7 years" ;
+        :tieneEstadoAhorro ">= 1000 DM" ;
+        :tieneEstadoCuenta "no checking account" ;
+        :tieneHistorialCredito "existing credits paid" ;
+        :tieneMonto "3059.0"^^xsd:float ;
+        :tienePropositoPrestamo "radio/television" ;
+        :tieneVivienda "own" ;
+        rdfs:label "Solicitud 009"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app010
+:app010 rdf:type owl:NamedIndividual ,
+                 :RiesgoCrediticioMalo ,
+                 :SolicitudCredito ;
+        :tieneDuracion 30 ;
+        :tieneEdad 28 ;
+        :tieneEmpleoAños "unemployed" ;
+        :tieneEstadoAhorro "< 100 DM" ;
+        :tieneEstadoCuenta "0 to < 200 DM" ;
+        :tieneHistorialCredito "critical account" ;
+        :tieneMonto "5234.0"^^xsd:float ;
+        :tienePropositoPrestamo "car (new)" ;
+        :tieneVivienda "own" ;
+        rdfs:label "Solicitud 010"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app011
+:app011 rdf:type owl:NamedIndividual ,
+                 :RiesgoCrediticioMalo ,
+                 :SolicitudCredito ;
+        :tieneDuracion 12 ;
+        :tieneEdad 25 ;
+        :tieneEmpleoAños "< 1 year" ;
+        :tieneEstadoAhorro "< 100 DM" ;
+        :tieneEstadoCuenta "0 to < 200 DM" ;
+        :tieneHistorialCredito "existing credits paid" ;
+        :tieneMonto "1295.0"^^xsd:float ;
+        :tienePropositoPrestamo "car (new)" ;
+        :tieneVivienda "rent" ;
+        rdfs:label "Solicitud 011"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app012
+:app012 rdf:type owl:NamedIndividual ,
+                 :RiesgoCrediticioMalo ,
+                 :SolicitudCredito ;
+        :tieneDuracion 48 ;
+        :tieneEdad 24 ;
+        :tieneEmpleoAños "< 1 year" ;
+        :tieneEstadoAhorro "< 100 DM" ;
+        :tieneEstadoCuenta "< 0 DM" ;
+        :tieneHistorialCredito "existing credits paid" ;
+        :tieneMonto "4308.0"^^xsd:float ;
+        :tienePropositoPrestamo "business" ;
+        :tieneVivienda "rent" ;
+        rdfs:label "Solicitud 012"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app013
+:app013 rdf:type owl:NamedIndividual ,
+                 :RiesgoBueno ,
+                 :SolicitudCredito ;
+        :tieneDuracion 12 ;
+        :tieneEdad 22 ;
+        :tieneEmpleoAños "1 to < 4 years" ;
+        :tieneEstadoAhorro "< 100 DM" ;
+        :tieneEstadoCuenta "0 to < 200 DM" ;
+        :tieneHistorialCredito "existing credits paid" ;
+        :tieneMonto "1567.0"^^xsd:float ;
+        :tienePropositoPrestamo "radio/television" ;
+        :tieneVivienda "own" ;
+        rdfs:label "Solicitud 013"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app014
+:app014 rdf:type owl:NamedIndividual ,
+                 :RiesgoCrediticioMalo ,
+                 :SolicitudCredito ;
+        :tieneDuracion 24 ;
+        :tieneEdad 60 ;
+        :tieneEmpleoAños ">= 7 years" ;
+        :tieneEstadoAhorro "< 100 DM" ;
+        :tieneEstadoCuenta "< 0 DM" ;
+        :tieneHistorialCredito "critical account" ;
+        :tieneMonto "1199.0"^^xsd:float ;
+        :tienePropositoPrestamo "car (new)" ;
+        :tieneVivienda "own" ;
+        rdfs:label "Solicitud 014"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#app015
+:app015 rdf:type owl:NamedIndividual ,
+                 :RiesgoBueno ,
+                 :SolicitudCredito ;
+        :tieneDuracion 15 ;
+        :tieneEdad 28 ;
+        :tieneEmpleoAños "1 to < 4 years" ;
+        :tieneEstadoAhorro "< 100 DM" ;
+        :tieneEstadoCuenta "< 0 DM" ;
+        :tieneHistorialCredito "existing credits paid" ;
+        :tieneMonto "1403.0"^^xsd:float ;
+        :tienePropositoPrestamo "car (new)" ;
+        :tieneVivienda "rent" ;
+        rdfs:label "Solicitud 015"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#atribAhorro
+:atribAhorro rdf:type owl:NamedIndividual ,
+                      :AtributoCredito ;
+             :graficosRecomendados :graficoBarras ;
+             :tieneObjetivoVisualizacion :objComparacion ,
+                                         :objComposicion ;
+             :tieneTipoDato :tipoDatoOrdinal ;
+             rdfs:comment "Niveles: unknown/none < 100 < 500 < 1000 >= 1000 DM"@es ;
+             rdfs:label "Estado de Cuenta de Ahorro"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#atribDuracion
+:atribDuracion rdf:type owl:NamedIndividual ,
+                        :AtributoCredito ;
+               :graficosRecomendados :diagramaDispersion ,
+                                     :histograma ;
+               :tieneObjetivoVisualizacion :objCorrelacion ,
+                                           :objDistribucion ;
+               :tieneTipoDato :tipoDatoDiscreto ;
+               rdfs:comment "Rango: 4 a 72 meses"@es ;
+               rdfs:label "Duración del Préstamo (meses)"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#atribEdad
+:atribEdad rdf:type owl:NamedIndividual ,
+                    :AtributoCredito ;
+           :graficosRecomendados :diagramaCajas ,
+                                 :diagramaDispersion ,
+                                 :histograma ;
+           :tieneObjetivoVisualizacion :objCorrelacion ,
+                                       :objDistribucion ;
+           :tieneTipoDato :tipoDatoContinuo ;
+           rdfs:comment "Rango: 19 a 75 años"@es ;
+           rdfs:label "Edad del Solicitante (años)"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#atribEmpleo
+:atribEmpleo rdf:type owl:NamedIndividual ,
+                      :AtributoCredito ;
+             :graficosRecomendados :diagramaCajas ,
+                                   :graficoBarras ;
+             :tieneObjetivoVisualizacion :objComparacion ,
+                                         :objDistribucion ;
+             :tieneTipoDato :tipoDatoOrdinal ;
+             rdfs:comment "Niveles: unemployed < 1yr < 4yr < 7yr >= 7yr"@es ;
+             rdfs:label "Duración del Empleo"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#atribEstadoCuenta
+:atribEstadoCuenta rdf:type owl:NamedIndividual ,
+                            :AtributoCredito ;
+                   :graficosRecomendados :graficoBarras ,
+                                         :graficoPastel ;
+                   :tieneObjetivoVisualizacion :objComparacion ,
+                                               :objComposicion ;
+                   :tieneTipoDato :tipoDatoNominal ;
+                   rdfs:comment "Valores: no checking account / < 0 DM / 0 to < 200 DM / >= 200 DM"@es ;
+                   rdfs:label "Estado de Cuenta Corriente"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#atribHistorialCredito
+:atribHistorialCredito rdf:type owl:NamedIndividual ,
+                                :AtributoCredito ;
+                       :graficosRecomendados :graficoBarras ,
+                                             :graficoPastel ;
+                       :tieneObjetivoVisualizacion :objComparacion ,
+                                                   :objComposicion ;
+                       :tieneTipoDato :tipoDatoOrdinal ;
+                       rdfs:comment "Categorías ordenadas desde sin créditos hasta cuenta crítica"@es ;
+                       rdfs:label "Historial de Crédito"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#atribMonto
+:atribMonto rdf:type owl:NamedIndividual ,
+                     :AtributoCredito ;
+            :graficosRecomendados :diagramaCajas ,
+                                  :diagramaDispersion ,
+                                  :histograma ;
+            :tieneObjetivoVisualizacion :objCorrelacion ,
+                                        :objDistribucion ;
+            :tieneTipoDato :tipoDatoContinuo ;
+            rdfs:comment "Rango: 250 a 18,424 DM"@es ;
+            rdfs:label "Monto del Crédito (DM)"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#atribProposito
+:atribProposito rdf:type owl:NamedIndividual ,
+                         :AtributoCredito ;
+                :graficosRecomendados :graficoBarras ,
+                                      :graficoPastel ;
+                :tieneObjetivoVisualizacion :objComparacion ,
+                                            :objComposicion ;
+                :tieneTipoDato :tipoDatoNominal ;
+                rdfs:comment "Valores: car, furniture, radio/TV, education, business, etc."@es ;
+                rdfs:label "Propósito del Préstamo"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#atribRiesgo
+:atribRiesgo rdf:type owl:NamedIndividual ,
+                      :AtributoCredito ;
+             :graficosRecomendados :graficoBarras ,
+                                   :graficoPastel ;
+             :tieneObjetivoVisualizacion :objComparacion ,
+                                         :objComposicion ;
+             :tieneTipoDato :tipoDatoBinario ;
+             rdfs:comment "Valores: good / bad — variable objetivo de clasificación"@es ;
+             rdfs:label "Riesgo Crediticio (Variable Objetivo)"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#atribTrabajo
+:atribTrabajo rdf:type owl:NamedIndividual ,
+                       :AtributoCredito ;
+              :graficosRecomendados :graficoBarras ;
+              :tieneObjetivoVisualizacion :objComparacion ,
+                                          :objComposicion ;
+              :tieneTipoDato :tipoDatoOrdinal ;
+              rdfs:comment "Niveles: unskilled non-resident < unskilled < skilled < management"@es ;
+              rdfs:label "Tipo de Empleo"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#atribVivienda
+:atribVivienda rdf:type owl:NamedIndividual ,
+                        :AtributoCredito ;
+               :graficosRecomendados :graficoBarras ,
+                                     :graficoPastel ;
+               :tieneObjetivoVisualizacion :objComparacion ,
+                                           :objComposicion ;
+               :tieneTipoDato :tipoDatoNominal ;
+               rdfs:comment "Valores: own / rent / for free"@es ;
+               rdfs:label "Tipo de Vivienda"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#diagramaCajas
+:diagramaCajas rdf:type owl:NamedIndividual ,
+                        :DiagramaCajas ;
+               :apoyaObjetivo :objComparacion ,
+                              :objDistribucion ;
+               :aptoPara :tipoDatoContinuo ,
+                         :tipoDatoDiscreto ;
+               rdfs:label "Diagrama de Cajas"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#diagramaDispersion
+:diagramaDispersion rdf:type owl:NamedIndividual ,
+                             :DiagramaDispersion ;
+                    :apoyaObjetivo :objCorrelacion ;
+                    :aptoPara :tipoDatoContinuo ,
+                              :tipoDatoDiscreto ;
+                    rdfs:label "Diagrama de Dispersión"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#graficoBarras
+:graficoBarras rdf:type owl:NamedIndividual ,
+                        :GraficoBarras ;
+               :apoyaObjetivo :objComparacion ,
+                              :objRanking ;
+               :aptoPara :tipoDatoNominal ,
+                         :tipoDatoOrdinal ;
+               rdfs:label "Gráfico de Barras"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#graficoLineal
+:graficoLineal rdf:type owl:NamedIndividual ,
+                        :GraficoLineal ;
+               :apoyaObjetivo :objCorrelacion ,
+                              :objDistribucion ;
+               :aptoPara :tipoDatoContinuo ,
+                         :tipoDatoOrdinal ;
+               rdfs:label "Gráfico Lineal"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#graficoPastel
+:graficoPastel rdf:type owl:NamedIndividual ,
+                        :GraficoPastel ;
+               :apoyaObjetivo :objComposicion ;
+               :aptoPara :tipoDatoBinario ,
+                         :tipoDatoNominal ;
+               rdfs:label "Gráfico de Pastel"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#histograma
+:histograma rdf:type owl:NamedIndividual ,
+                     :Histograma ;
+            :apoyaObjetivo :objDistribucion ;
+            :aptoPara :tipoDatoContinuo ,
+                      :tipoDatoDiscreto ;
+            rdfs:label "Histograma"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#mapaCalor
+:mapaCalor rdf:type owl:NamedIndividual ,
+                    :MapaCalor ;
+           :apoyaObjetivo :objComparacion ,
+                          :objCorrelacion ;
+           :aptoPara :tipoDatoNominal ,
+                     :tipoDatoOrdinal ;
+           rdfs:label "Mapa de Calor"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#objComparacion
+:objComparacion rdf:type owl:NamedIndividual ,
+                         :ObjetivoComparacion ;
+                rdfs:label "Comparación"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#objComposicion
+:objComposicion rdf:type owl:NamedIndividual ,
+                         :ObjetivoComposicion ;
+                rdfs:label "Composición"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#objCorrelacion
+:objCorrelacion rdf:type owl:NamedIndividual ,
+                         :ObjetivoCorrelacion ;
+                rdfs:label "Correlación"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#objDistribucion
+:objDistribucion rdf:type owl:NamedIndividual ,
+                          :ObjetivoDistribucion ;
+                 rdfs:label "Distribución"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#objRanking
+:objRanking rdf:type owl:NamedIndividual ,
+                     :ObjetivoRanking ;
+            rdfs:label "Ranking"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tipoDatoBinario
+:tipoDatoBinario rdf:type owl:NamedIndividual ,
+                          :DatoBinario ;
+                 rdfs:label "Binario"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tipoDatoContinuo
+:tipoDatoContinuo rdf:type owl:NamedIndividual ,
+                           :DatoContinuo ;
+                  rdfs:label "Continuo"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tipoDatoDiscreto
+:tipoDatoDiscreto rdf:type owl:NamedIndividual ,
+                           :DatoDiscreto ;
+                  rdfs:label "Discreto"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tipoDatoNominal
+:tipoDatoNominal rdf:type owl:NamedIndividual ,
+                          :DatoNominal ;
+                 rdfs:label "Nominal"@es .
+
+
+###  http://www.semanticweb.org/pablo/ontologies/creditviz#tipoDatoOrdinal
+:tipoDatoOrdinal rdf:type owl:NamedIndividual ,
+                          :DatoOrdinal ;
+                 rdfs:label "Ordinal"@es .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :DatoNominal
+                :DatoNumerico
+                :DatoOrdinal
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :DiagramaCajas
+                :DiagramaDispersion
+                :GraficoBarras
+                :GraficoLineal
+                :GraficoPastel
+                :Histograma
+                :MapaCalor
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :ObjetivoComparacion
+                :ObjetivoComposicion
+                :ObjetivoCorrelacion
+                :ObjetivoDistribucion
+                :ObjetivoRanking
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
